@@ -1,0 +1,45 @@
+# ADR-263: Give each product a standalone host, a query API and Blazor components
+
+## Status
+
+accepted (2026-12-06)
+
+## Context
+
+A dashboard is wanted for the LLM proxy, and the same for every product that has a server part or keeps data. The proxy must work inside Themis.NET and also on its own.
+
+Earlier decisions already point this way:
+
+* [ADR-008](0008-products-integrate-seamlessly-and-stay-usable-on-their-own.md): products integrate through one identity, configuration in git, optional co-hosting, shared telemetry and one way of wiring in .NET, and each stays usable on its own. Its open point is the mechanism for hosting one product's server part inside another.
+* ADR-110 (not published yet): cost and token measurement belongs in the LLM proxy, and Themis.NET only shows the results.
+* ADR-262 (not published yet): every product gets a generated interaction contract, including an OpenAPI document for HTTP endpoints.
+
+What is missing is one shape for how a product exposes its data to people.
+
+## Decision
+
+Every product that has a server part or keeps data gets this shape. Packages (libraries) are not covered.
+
+1. **Standalone host.** The product runs on its own, with its configuration in git.
+2. **Query API.** The product offers an HTTP API for reading its data, described by OpenAPI and with a versioned contract. The contract is versioned per product, not across the line.
+3. **Blazor components.** The product ships a component library for its dashboard. The components use only the query API, never the product's internals.
+4. **Sign-in through OIDC.** People sign in through the organization's identity provider, and MagicLink.NET where there is none ([ADR-008](0008-products-integrate-seamlessly-and-stay-usable-on-their-own.md)).
+5. **OpenTelemetry.** The product records its events and measurements through OpenTelemetry. OpenTelemetry is an export route, not the route the dashboard queries.
+6. **Optional co-hosting.** Another product, such as Themis.NET, can host the server part and the components through one registration method.
+7. **No reference to Themis.NET.** A product never references Themis.NET. A CI check enforces this.
+
+The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default, unless that costs measurable performance, in which case it runs as one process.
+
+The components are built on a shared UI kit, which is a product of its own. An AG-UI agent layer is not part of the first version of the kit and can be added later.
+
+## Consequences
+
+* Each product gets a Spec that applies the shape to it, the LLM proxy first.
+* The query API needs a versioning approach that lets a dashboard and a host of different ages work together.
+* ADR-008's open point on the hosting mechanism is narrowed to one registration method; the details are worked out in the first Spec.
+
+## Open questions
+
+* Whether visibility per role is part of the first version.
+* The name of the UI kit.
+* What counts as a measurable performance penalty for running the proxy as several containers, and what limit applies.
