@@ -31,7 +31,7 @@ Every product that has a server part or keeps data gets this shape. Packages (li
 
 The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default, unless that costs measurable performance, in which case it runs as one process.
 
-The components are built on a shared UI kit, which is a product of its own. An AG-UI agent layer is not part of the first version of the kit and can be added later.
+The components are built on a shared UI kit, which is a product of its own, named Pinax. Its name is not yet checked for availability on nuget.org. An AG-UI agent layer is not part of the first version of the kit and can be added later.
 
 ## Consequences
 
@@ -41,6 +41,5 @@ The components are built on a shared UI kit, which is a product of its own. An A
 
 ## Open questions
 
-* Whether a finance role sees only costs, without sessions or prompts. Not in the first version unless decided otherwise in the Spec of the product concerned.
-* The name of the UI kit.
+* Whether a finance role sees only costs, without sessions or prompts. Decided in the Spec of the product concerned.
 * What counts as a measurable performance penalty for running the proxy as several containers, and what limit applies.
