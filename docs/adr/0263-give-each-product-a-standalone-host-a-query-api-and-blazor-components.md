@@ -29,7 +29,7 @@ Every product that has a server part or keeps data gets this shape. Packages (li
 7. **No reference to Themis.NET.** A product never references Themis.NET. A CI check enforces this.
 8. **Visibility as in Themis.NET.** The product follows [ADR-239](0239-show-peoples-activity-per-team-by-default-and-names-only-after-a-dpia.md): people's activity is shown per team without names by default. It uses the three roles of Themis.NET (developer, team lead, administrator), which come from the identity provider's groups. A person always sees their own activity.
 
-The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default, unless that costs measurable performance, in which case it runs as one process.
+The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default. The performance cost of that must be as small as possible; the proxy's Spec measures it and sets the limit from the numbers, and if the cost is too high the proxy runs as one process.
 
 The components are built on a shared UI kit, which is a product of its own, named Pinax. Its name is not yet checked for availability on nuget.org. An AG-UI agent layer is not part of the first version of the kit and can be added later.
 
@@ -41,5 +41,5 @@ The components are built on a shared UI kit, which is a product of its own, name
 
 ## Open questions
 
-* Whether a finance role sees only costs, without sessions or prompts. Decided in the Spec of the product concerned.
-* What counts as a measurable performance penalty for running the proxy as several containers, and what limit applies.
+* What a finance role sees (a separate role, outside the three default roles), for example only costs, without sessions or prompts. Decided in the Spec of the product concerned.
+* The limit on the performance cost of several containers. Set after the first measurement: added latency at p50 and p99, time to first token when streaming, and throughput.
