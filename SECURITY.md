@@ -6,6 +6,8 @@ This policy applies to every product in the line. A product's own `SECURITY.md` 
 
 Please do not open a public issue. Report privately through GitHub: open the affected repository, go to the **Security** tab and choose **Report a vulnerability**.
 
+If the repository shows no **Report a vulnerability** button, open an issue there that asks for a private channel and contains no details of the vulnerability. The maintainer then turns on private reporting for that repository and replies on the issue.
+
 Include what you found, the affected product and version, and the steps to reproduce it.
 
 ## What happens next
