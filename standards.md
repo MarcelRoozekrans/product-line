@@ -4,11 +4,14 @@ The short version of the product-line decisions in [docs/adr](docs/adr/README.md
 
 ## Rules a build can check
 
+ci-baseline's `product-line` job checks these for every repository that calls `baseline.yml`, together with commit hygiene; it reports findings first and fails on them after a clean-up round. CodeRabbit reviews every pull request against this file and the ADRs. ([ADR-263](docs/adr/0263-enforce-the-product-line-standards-centrally-not-per-repository.md))
+
 * **Native AOT.** Libraries are AOT compatible (`IsAotCompatible`), AOT and trimming warnings are errors, and apps and CLIs ship as Native AOT; CI enforces it. A product that cannot yet says so in its own ADR. ([ADR-222](docs/adr/0222-keep-libraries-native-aot-compatible-and-ship-apps-and-clis-as-native-aot-enforced-in-ci.md))
 * **Warnings are errors.** Nullable reference types on, a strict analyzer set, suppressions local and explained. ([ADR-227](docs/adr/0227-treat-warnings-as-errors-with-strict-analyzers-and-nullable-reference-types.md))
 * **No runtime reflection or assembly scanning.** Generate code at compile time with source generators. ([ADR-221](docs/adr/0221-generate-code-at-compile-time-instead-of-using-runtime-reflection-or-scanning.md))
 * **No EF Core in applications.** Use ZeroAlloc.ORM with plain SQL migrations, PostgreSQL by default. Libraries may offer an EF Core adapter package. ([ADR-228](docs/adr/0228-applications-avoid-ef-core-and-use-zeroalloc-orm-with-plain-sql-migrations-on-postgresql.md))
 * **Package ids follow the product name.** `Product.NET` and `Product.NET.*`. ([ADR-013](docs/adr/0013-package-ids-follow-the-product-name.md))
+* **Generate the interaction contract.** What a product offers to the outside is generated into `docs/contract/` (public API snapshots, OpenAPI, the OIDC discovery document, the MCP tool list, CLI help, a configuration schema, and a README over them); CI fails when it is stale. ([ADR-262](docs/adr/0262-list-each-products-capabilities-on-its-page-and-generate-its-interaction-contract.md))
 * **Async APIs return `ValueTask`** where calls often complete synchronously, take a `CancellationToken`, and use `ConfigureAwait(false)` in libraries. ([ADR-226](docs/adr/0226-use-valuetask-for-async-apis-and-keep-hot-paths-allocation-free.md))
 
 ## Rules that guide judgment
