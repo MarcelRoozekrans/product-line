@@ -27,6 +27,7 @@ Every product that has a server part or keeps data gets this shape. Packages (li
 5. **OpenTelemetry.** The product records its events and measurements through OpenTelemetry. OpenTelemetry is an export route, not the route the dashboard queries.
 6. **Optional co-hosting.** Another product, such as Themis.NET, can host the server part and the components through one registration method.
 7. **No reference to Themis.NET.** A product never references Themis.NET. A CI check enforces this.
+8. **Visibility as in Themis.NET.** The product follows [ADR-239](0239-show-peoples-activity-per-team-by-default-and-names-only-after-a-dpia.md): people's activity is shown per team without names by default. It uses the three roles of Themis.NET (developer, team lead, administrator), which come from the identity provider's groups. A person always sees their own activity.
 
 The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default, unless that costs measurable performance, in which case it runs as one process.
 
@@ -40,6 +41,6 @@ The components are built on a shared UI kit, which is a product of its own. An A
 
 ## Open questions
 
-* Whether visibility per role is part of the first version.
+* Whether a finance role sees only costs, without sessions or prompts. Not in the first version unless decided otherwise in the Spec of the product concerned.
 * The name of the UI kit.
 * What counts as a measurable performance penalty for running the proxy as several containers, and what limit applies.
