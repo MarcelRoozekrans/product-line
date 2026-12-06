@@ -31,7 +31,7 @@ Every product that has a server part or keeps data gets this shape. Packages (li
 
 The LLM proxy is the first product to apply it. It stores its usage data in PostgreSQL and runs as several containers by default. The performance cost of that must be as small as possible; the proxy's Spec measures it and sets the limit from the numbers, and if the cost is too high the proxy runs as one process.
 
-The components are built on a shared UI kit, which is a product of its own, named Pinax. Its name is not yet checked for availability on nuget.org. An AG-UI agent layer is not part of the first version of the kit and can be added later.
+The components are built on a shared UI kit, which is a product of its own, named Pinax and licensed MIT. An AG-UI agent layer is not part of the first version of the kit and can be added later.
 
 ## Consequences
 
