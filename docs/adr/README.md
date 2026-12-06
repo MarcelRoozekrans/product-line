@@ -24,3 +24,4 @@ Several decisions record a pattern found across the products. Their Context name
 * [ADR-253: Build from Specs without superpowers, with the disciplines as rules and portable skills](0253-build-from-specs-without-superpowers-with-the-disciplines-as-rules-and-portable-skills.md)
 * [ADR-252: Check every release's public API against the last release, so the version follows the API](0252-check-every-releases-public-api-against-the-last-release-so-the-version-follows-the-api.md)
 * [ADR-251: Target the .NET versions Microsoft supports, and drop old ones in a yearly major](0251-target-the-net-versions-microsoft-supports-and-drop-old-ones-in-a-yearly-major.md)
+* [ADR-263: Give each product a standalone host, a query API and Blazor components](0263-give-each-product-a-standalone-host-a-query-api-and-blazor-components.md)
