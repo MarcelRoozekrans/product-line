@@ -36,4 +36,4 @@ The standards are enforced from four central places, so a change in one place re
 ## Open questions
 
 * Does Rag.NET aim for Native AOT, or does it record in its own ADR why not?
-* When does the conformance job switch from reporting to failing?
+* When does the conformance job switch from reporting to failing? Before it does, a library with an exception recorded under [ADR-222](0222-keep-libraries-native-aot-compatible-and-ship-apps-and-clis-as-native-aot-enforced-in-ci.md) needs a way to pass the `aot` rule; while the job only reports, such a library still shows as a finding.
