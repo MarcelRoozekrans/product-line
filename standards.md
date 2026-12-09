@@ -16,7 +16,7 @@ ci-baseline's `product-line` job checks these for every repository that calls `b
 
 ## Rules that guide judgment
 
-* **Prefer ZeroAlloc libraries where they fit**, and say in the pull request why when one exists but is not used. ([ADR-220](docs/adr/0220-prefer-zeroalloc-libraries-where-they-fit.md))
+* **Build from ZeroAlloc libraries as much as possible**: they are the default building blocks; [docs/zeroalloc.md](docs/zeroalloc.md) says which one for which need. When one fits and is not used, the pull request says why. A new web API or app starts from a ZeroAlloc template (`dotnet new za-clean` or `za-vertical-slice`) unless its ADR says why not. Work on the libraries themselves also follows the [ZeroAlloc guide](https://github.com/ZeroAlloc-Net/.github/blob/main/AGENTS.md). ([ADR-220](docs/adr/0220-prefer-zeroalloc-libraries-where-they-fit.md), [ADR-264](docs/adr/0264-build-products-from-zeroalloc-libraries-and-start-every-new-web-api-from-a-template.md))
 * **Expected failures are Result values** (ZeroAlloc.Results), exceptions are for the unexpected. ([ADR-223](docs/adr/0223-return-expected-failures-as-result-values-not-exceptions.md))
 * **Keep the core small**; stores, DI wiring and integrations go in adapter packages. ([ADR-224](docs/adr/0224-keep-the-core-small-and-put-stores-di-and-integrations-in-adapter-packages.md))
 * **Own small code rather than take a heavy dependency** for a small need. ([ADR-225](docs/adr/0225-prefer-owning-small-code-over-taking-heavy-third-party-dependencies.md))
