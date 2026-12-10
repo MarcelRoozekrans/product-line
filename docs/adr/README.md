@@ -20,6 +20,7 @@ Several decisions record a pattern found across the products. Their Context name
 * [ADR-231: Security boundaries fail closed, helpers fail open](0231-security-boundaries-fail-closed-helpers-fail-open.md)
 * [ADR-239: Show people's activity per team by default, and names only after a DPIA](0239-show-peoples-activity-per-team-by-default-and-names-only-after-a-dpia.md)
 * [ADR-248: Publish a vulnerability disclosure policy for every product](0248-publish-a-vulnerability-disclosure-policy-for-every-product.md)
+* [ADR-265: Give each product a standalone host, a query API and Blazor components](0265-give-each-product-a-standalone-host-a-query-api-and-blazor-components.md)
 * [ADR-264: Build products from ZeroAlloc libraries, and start every new web API from a template](0264-build-products-from-zeroalloc-libraries-and-start-every-new-web-api-from-a-template.md)
 * [ADR-263: Enforce the product-line standards centrally, not per repository](0263-enforce-the-product-line-standards-centrally-not-per-repository.md)
 * [ADR-262: List each product's capabilities on its page, and generate its interaction contract](0262-list-each-products-capabilities-on-its-page-and-generate-its-interaction-contract.md)
