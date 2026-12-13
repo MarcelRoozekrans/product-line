@@ -61,4 +61,5 @@ Commits, pull requests, issues and comments in these repositories are public and
 * Read the product's `docs/specs/` and `docs/adr/`, and this file, before writing code.
 * One branch and one pull request per issue, tests first. Merge a pull request yourself only when CI is green and your own review passes.
 * Never create a release, publish a package or image, or force-push.
+* An issue is approved for an unattended run only after its Verify command passes on the unchanged base, checked in the session's own environment; Verify names an existing project or suite. ([ADR-269](docs/adr/0269-approve-an-unattended-issue-only-after-its-verify-command-passes-on-the-unchanged-base.md))
 * Implementation choices inside a Spec (libraries, names, structure) are yours. A choice that would change behaviour, scope or architecture beyond the Specs and ADRs is not: write it as an open question in the issue and go on with the rest.
