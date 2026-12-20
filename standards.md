@@ -2,6 +2,8 @@
 
 The short version of the product-line decisions in [docs/adr](docs/adr/README.md), for anyone (person or AI build session) working on a product in this line. Each product's `AGENTS.md` (and the `CLAUDE.md` that imports it) points here. When a rule and an ADR seem to differ, the ADR wins.
 
+For games, [docs/games.md](docs/games.md) says which of these rules apply, which are skipped and which defaults every game adds ([ADR-283](docs/adr/0283-games-follow-a-games-profile-of-the-product-line-standards.md)).
+
 ## Rules a build can check
 
 Each product's own build and CI must enforce these; the interaction contract and the CI check that keeps it current reach the products in stages after the pilot ([ADR-263](docs/adr/0263-enforce-the-product-line-standards-centrally-not-per-repository.md)). On top of that, ci-baseline's `product-line` job checks a few of them across every repository that calls `baseline.yml`: package validation, `IsAotCompatible` on libraries, and a generated README in `docs/contract/` where that folder exists, together with commit hygiene, the `AGENTS.md` pointer and a security policy. It reports findings first and fails on them after a clean-up round. Whether the contract is current is checked only by the product's own CI. CodeRabbit reviews every pull request against this file and the ADRs. ([ADR-263](docs/adr/0263-enforce-the-product-line-standards-centrally-not-per-repository.md))
