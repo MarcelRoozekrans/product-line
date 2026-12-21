@@ -13,6 +13,7 @@ Games in the line: Boxport, Robot Rescue and a times tables game.
 * **Generated art and sound:** only with the fixed models, and only after the owner has agreed to the model, the number of outputs and the cost.
   * Images and textures: Nano Banana 3 through OpenRouter ([ADR-280](adr/0280-generate-images-with-nano-banana-3-again-instead-of-seedream-55.md)).
   * 3D models: Scenario with Rodin Hyper3D PolyGen, GLB, at most 4,800 faces for a mobile prop unless the game's Spec says otherwise; marks are decals, not baked in ([ADR-282](adr/0282-generate-3d-models-with-scenario-using-rodin-hyper3d-polygen.md)).
+  * Pieces whose size the grid fixes (containers, blocks, tiles) are built by a generator in code at the exact size the game uses, not generated; images serve only as reference for their details and colour ([ADR-286](adr/0286-build-the-shape-of-grid-sized-game-pieces-in-code.md)).
   * Video and speech: the models of [ADR-276](adr/0276-generate-images-video-and-speech-through-openrouter-with-one-fixed-model-per-kind.md); music: Lyria 4 ([ADR-277](adr/0277-generate-music-through-openrouter-with-lyria-4.md)).
   * No text, logos or brand names baked into an image: the game sets its own text.
   * Every generated asset is listed with its tool, model, prompt or source image and date, so it can be made again.

@@ -27,6 +27,7 @@ Several decisions record a pattern found across the products. Their Context name
 * [ADR-281: All games get rich, professional 3D art and no plain engine look](0281-all-games-get-rich-professional-3d-art-and-no-plain-engine-look.md)
 * [ADR-282: Generate 3D models with Scenario, using Rodin Hyper3D PolyGen](0282-generate-3d-models-with-scenario-using-rodin-hyper3d-polygen.md)
 * [ADR-283: Games follow a games profile of the product-line standards](0283-games-follow-a-games-profile-of-the-product-line-standards.md)
+* [ADR-286: Build the shape of grid-sized game pieces in code](0286-build-the-shape-of-grid-sized-game-pieces-in-code.md)
 * [ADR-269: Approve an unattended issue only after its Verify command passes on the unchanged base](0269-approve-an-unattended-issue-only-after-its-verify-command-passes-on-the-unchanged-base.md)
 * [ADR-265: Give each product a standalone host, a query API and Blazor components](0265-give-each-product-a-standalone-host-a-query-api-and-blazor-components.md)
 * [ADR-264: Build products from ZeroAlloc libraries, and start every new web API from a template](0264-build-products-from-zeroalloc-libraries-and-start-every-new-web-api-from-a-template.md)

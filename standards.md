@@ -65,3 +65,4 @@ Commits, pull requests, issues and comments in these repositories are public and
 * Never create a release, publish a package or image, or force-push.
 * An issue is approved for an unattended run only after its Verify command passes on the unchanged base, checked in the session's own environment; Verify names an existing project or suite. ([ADR-269](docs/adr/0269-approve-an-unattended-issue-only-after-its-verify-command-passes-on-the-unchanged-base.md))
 * Implementation choices inside a Spec (libraries, names, structure) are yours. A choice that would change behaviour, scope or architecture beyond the Specs and ADRs is not: write it as an open question in the issue and go on with the rest.
+* A new decision is proposed as an ADR without a number. The number is given when the ADR is filed, because the numbering runs across all products and not every ADR is published in a repository.
