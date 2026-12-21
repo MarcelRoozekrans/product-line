@@ -19,5 +19,5 @@ Boxport needed models for its 2-tile and 3-tile containers. Each container must 
 * Sizes match the game by construction, and a test can check them against the game's constants.
 * Changing a size or a detail means changing code and running the generator again, with no generation cost.
 * Detail is limited to what can be built from boxes and bevels; surface detail comes from the material.
-* Every model, generated or built, stays within the per-model limit of 4,800 triangles and the level budget in the game's README.
+* Every model, generated or built, stays within the per-model limit of [ADR-282](0282-generate-3d-models-with-scenario-using-rodin-hyper3d-polygen.md) (at most 4,800 faces for a mobile prop, unless the game's Spec says otherwise) and within the level budget in the game's README.
 * Image generation stays useful for reference sheets and for props.
