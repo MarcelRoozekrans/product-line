@@ -40,7 +40,7 @@ As written in [standards.md](../standards.md):
 * **Shipping as Native AOT** ([ADR-222](adr/0222-keep-libraries-native-aot-compatible-and-ship-apps-and-clis-as-native-aot-enforced-in-ci.md)): Godot does its own export. The core library stays AOT compatible.
 * **No EF Core** ([ADR-228](adr/0228-applications-avoid-ef-core-and-use-zeroalloc-orm-with-plain-sql-migrations-on-postgresql.md)): games have no database.
 * **Package ids after the product name** ([ADR-013](adr/0013-package-ids-follow-the-product-name.md)): games are not packages.
-* **The generated interaction contract** ([ADR-262](adr/0262-list-each-products-capabilities-on-its-page-and-generate-its-interaction-contract.md)): games offer no public API.
+* **The list of capabilities and the generated interaction contract** ([ADR-262](adr/0262-list-each-products-capabilities-on-its-page-and-generate-its-interaction-contract.md)): games offer no public API, and ADR-262 exempts them from the list.
 * **The standalone host, query API and Blazor components** ([ADR-265](adr/0265-give-each-product-a-standalone-host-a-query-api-and-blazor-components.md)): games have no server part.
 * **Shared telemetry conventions** ([docs/telemetry.md](telemetry.md)): games collect nothing.
 * **The ZeroAlloc app templates** ([ADR-264](adr/0264-build-products-from-zeroalloc-libraries-and-start-every-new-web-api-from-a-template.md)): ZeroAlloc libraries stay welcome in the core library where they fit.
