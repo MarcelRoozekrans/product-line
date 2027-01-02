@@ -29,6 +29,7 @@ Several decisions record a pattern found across the products. Their Context name
 * [ADR-283: Games follow a games profile of the product-line standards](0283-games-follow-a-games-profile-of-the-product-line-standards.md)
 * [ADR-286: Build the shape of grid-sized game pieces in code](0286-build-the-shape-of-grid-sized-game-pieces-in-code.md)
 * [ADR-287: Prove a library's Native AOT compatibility with a real publish](0287-prove-a-librarys-native-aot-compatibility-with-a-real-publish.md)
+* [ADR-288: Keep a repository's portable skills in the repository, from a set chosen in product-line](0288-keep-a-repositorys-portable-skills-in-the-repository-from-a-set-chosen-in-product-line.md)
 * [ADR-269: Approve an unattended issue only after its Verify command passes on the unchanged base](0269-approve-an-unattended-issue-only-after-its-verify-command-passes-on-the-unchanged-base.md)
 * [ADR-265: Give each product a standalone host, a query API and Blazor components](0265-give-each-product-a-standalone-host-a-query-api-and-blazor-components.md)
 * [ADR-264: Build products from ZeroAlloc libraries, and start every new web API from a template](0264-build-products-from-zeroalloc-libraries-and-start-every-new-web-api-from-a-template.md)

@@ -57,6 +57,7 @@ Commits, pull requests, issues and comments in these repositories are public and
 ## Skills
 
 * A skill that more than one product or CLI consumes follows the portable profile and ships in a pack with a `skillpack.json`. ([ADR-254](docs/adr/0254-one-portable-skill-format-and-pack-manifest-for-every-product-that-consumes-skills.md))
+* A repository holds its portable skills itself, in `.agents/skills/` with a symlink in `.claude/skills/`. The set is chosen in product-line, a copy is never edited, and an update arrives as a pull request. Until a repository has the skills, the rules under [How to build](#how-to-build) are enough. ([ADR-288](docs/adr/0288-keep-a-repositorys-portable-skills-in-the-repository-from-a-set-chosen-in-product-line.md))
 
 ## Unattended build sessions
 
