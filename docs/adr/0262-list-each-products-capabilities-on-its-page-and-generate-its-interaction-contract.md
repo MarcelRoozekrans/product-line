@@ -2,7 +2,7 @@
 
 ## Status
 
-accepted (2026-12-06)
+accepted (2026-12-06), amended 2027-01-02: games are exempt.
 
 ## Context
 
@@ -33,6 +33,7 @@ Options considered:
 * Where no standard exists, CLI commands are recorded as a snapshot of their help output (`cli.txt`) and configuration as a JSON Schema (`configuration.schema.json`).
 * `docs/contract/README.md` is the human view: generated from the files next to it by one small script, with fixed headings in this order (Packages, Endpoints, Sign-in, MCP tools, CLI and configuration), each linking to its file for detail. A product leaves out the headings it has no interface for. The standard files stay the source; no own format replaces them, so their tooling keeps working.
 * MagicLink.NET is the pilot: it is built, released and fully specified.
+* Amended 2027-01-02: games are exempt. A game needs no list of capabilities and no interaction contract. [ADR-283](0283-games-follow-a-games-profile-of-the-product-line-standards.md) already left out the contract; this adds the list.
 
 ## Consequences
 
